@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-28T12:58:30.042Z",
+ "updatedAt": "2026-11-28T23:29:33.284Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -70,6 +70,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "1MaFlf6gWBA",
+   "title": "5 Reasons Men Fall For Lucia | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/1MaFlf6gWBA/hqdefault.jpg"
+  },
+  {
    "id": "lV4T_rlh8ds",
    "title": "GTA 6 Chapter 2 BEGINS: I Have No Idea What's Coming (Blind Playthroug",
    "short": false,
@@ -110,12 +116,6 @@
    "title": "The Deal Went Wrong... 1 vs the Whole Gang 💀",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/UcCYVjc6JpY/hqdefault.jpg"
-  },
-  {
-   "id": "_jiw_cv4Elo",
-   "title": "Wait... What Are These Pigs Eating in GTA 6? 🐷",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/_jiw_cv4Elo/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
