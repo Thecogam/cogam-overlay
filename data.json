@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30T11:18:52.680Z",
+ "updatedAt": "2026-11-30T13:41:49.830Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -70,6 +70,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "8Sp-fYhlLHc",
+   "title": "Never Fly With Donnie in GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/8Sp-fYhlLHc/hqdefault.jpg"
+  },
+  {
    "id": "y3wxuhW2bUo",
    "title": "Stealing the Vapid Dominator in GTA 6: Chapter 2 Blind Playthrough LIV",
    "short": false,
@@ -110,12 +116,6 @@
    "title": "GTA 6 Chapter 1 FINALE: I Have No Idea What's Coming (Blind Playthroug",
    "short": false,
    "thumb": "https://i.ytimg.com/vi/r5_ScvWpIdg/hqdefault.jpg"
-  },
-  {
-   "id": "Dl4wvsyD-L4",
-   "title": "Why Men Fall In Love With Lucia | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/Dl4wvsyD-L4/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
