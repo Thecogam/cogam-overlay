@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T19:35:20.613Z",
+ "updatedAt": "2026-12-02T03:15:22.607Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -70,6 +70,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "QWnWuYeM7gA",
+   "title": "Brian Is the Worst Boss in GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/QWnWuYeM7gA/hqdefault.jpg"
+  },
+  {
    "id": "lZPt9osAcKE",
    "title": "Donnie Breaks Every Safety Rule in GTA 6",
    "short": true,
@@ -110,12 +116,6 @@
    "title": "GTA 6 Chapter 1 FINALE: I Have No Idea What's Coming (Blind Playthroug",
    "short": false,
    "thumb": "https://i.ytimg.com/vi/hSTwjOjcbbU/hqdefault.jpg"
-  },
-  {
-   "id": "r5_ScvWpIdg",
-   "title": "GTA 6 Chapter 1 FINALE: I Have No Idea What's Coming (Blind Playthroug",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/r5_ScvWpIdg/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
