@@ -63,7 +63,9 @@
   #cg .promo .k { font-size:13px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); text-shadow:0 0 8px var(--gold); }
   #cg .promo .v { position:relative; width:260px; border-radius:10px; overflow:hidden; background:#000 center/cover no-repeat; }
   #cg .promo .v.short { height:462px; } #cg .promo .v.long { height:146px; }
-  #cg .promo .v iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  #cg .promo .v .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; display:grid; place-items:center; font-size:28px; color:#fff; background:rgba(255,0,60,.85); box-shadow:0 0 18px rgba(255,0,60,.7); }
+  #cg .promo .v.kb { animation:cgkb 20s ease-out forwards; } @keyframes cgkb { from { background-size:100%; } to { background-size:118%; } }
+  #cg .promo .v.short { background-size:cover; }
   #cg .promo .h { font-size:18px; font-weight:700; line-height:1.2; color:#ffd9ea; text-shadow:0 0 6px var(--pink); }
   #cg .promo .s { font-family:Barlow,sans-serif; font-size:15px; color:var(--cyan); }
   #cg .card .h.sm { font-size:16px; }
@@ -554,8 +556,12 @@
     const p = PROMOS[promoIdx++ % PROMOS.length], v = $('[data-promo-v]');
     promoOn = true;
     v.className = `v ${p.short ? 'short' : 'long'}`;
-    v.style.backgroundImage = `url("${p.thumb}")`;
-    v.innerHTML = `<iframe allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.id)}?autoplay=1&mute=1&controls=0&loop=1&playlist=${encodeURIComponent(p.id)}&modestbranding=1&playsinline=1&rel=0"></iframe>`;
+    // 3 Dec: Streamlabs blocks iframes, so the YouTube player showed as a blank box. Show the real thumbnail instead
+    // (Shorts: the vertical oar2 frame; videos: the HD frame), with a slow zoom so it still moves.
+    const id = encodeURIComponent(p.id);
+    v.style.backgroundImage = p.short ? `url("https://i.ytimg.com/vi/${id}/oar2.jpg"), url("${p.thumb}")` : `url("https://i.ytimg.com/vi/${id}/maxresdefault.jpg"), url("${p.thumb}")`;
+    v.innerHTML = '<div class="play">▶</div>';
+    v.classList.remove('kb'); void v.offsetWidth; v.classList.add('kb');
     $('[data-promo-h]').textContent = p.title; $('[data-promo-s]').textContent = YT;
     $('[data-promo] .k').textContent = p.short ? '📺 New Short on YouTube' : '📺 New video on YouTube';
     show($('[data-promo]'));
