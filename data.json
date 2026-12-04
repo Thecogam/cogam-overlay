@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-04T14:22:29.950Z",
- "live": false,
+ "updatedAt": "2026-12-05T10:06:05.025Z",
+ "live": true,
  "goal": {
   "label": "Follower goal",
-  "current": 115,
+  "current": 117,
   "target": 150
  },
  "top": [
@@ -18,22 +18,33 @@
    "rank": "2-Star Suspect"
   },
   {
+   "name": "itsl5ke",
+   "xp": 100,
+   "rank": "1-Star Rookie"
+  },
+  {
+   "name": "kawaiixoxz",
+   "xp": 100,
+   "rank": "1-Star Rookie"
+  },
+  {
    "name": "hideousraytrc",
-   "xp": 52,
-   "rank": "1-Star Rookie"
-  },
-  {
-   "name": "woodydamage1dq",
-   "xp": 52,
-   "rank": "1-Star Rookie"
-  },
-  {
-   "name": "dankcompendiuml1x7z",
    "xp": 52,
    "rank": "1-Star Rookie"
   }
  ],
- "latest": [],
+ "latest": [
+  {
+   "type": "follow",
+   "name": "kawaiixoxz",
+   "at": "2026-12-04T17:09:00.899Z"
+  },
+  {
+   "type": "follow",
+   "name": "itsl5ke",
+   "at": "2026-12-04T16:36:49.658Z"
+  }
+ ],
  "subGoal": {
   "current": 0,
   "target": 10,
@@ -67,8 +78,21 @@
   "Games pop up on the left · type !games",
   "Neon Cash = your XP · climb 6 star ranks · type !rank"
  ],
- "stats": null,
+ "stats": {
+  "startedAt": "2026-12-05T10:05:49.000Z",
+  "deaths": 0,
+  "crashes": 0,
+  "heatRecord": 1,
+  "spotlights": 0,
+  "chatters": 0
+ },
  "promos": [
+  {
+   "id": "JJUbwtpMf7s",
+   "title": "How far would you go for love? Lucia & Jason | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/JJUbwtpMf7s/hqdefault.jpg"
+  },
   {
    "id": "vdqTVtwje04",
    "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
@@ -110,12 +134,6 @@
    "title": "GTA 6 Chapter 2 BEGINS: I Have No Idea What's Coming (Blind Playthroug",
    "short": false,
    "thumb": "https://i.ytimg.com/vi/lV4T_rlh8ds/hqdefault.jpg"
-  },
-  {
-   "id": "zC8ujShM7V8",
-   "title": "Parties in GTA 6 Hit Different",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/zC8ujShM7V8/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
