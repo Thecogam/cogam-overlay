@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-04T07:01:08.850Z",
+ "updatedAt": "2026-12-04T11:38:38.271Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -70,6 +70,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "vdqTVtwje04",
+   "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
+   "short": false,
+   "thumb": "https://i.ytimg.com/vi/vdqTVtwje04/hqdefault.jpg"
+  },
+  {
    "id": "QWnWuYeM7gA",
    "title": "Brian Is the Worst Boss in GTA 6",
    "short": true,
@@ -110,12 +116,6 @@
    "title": "Parties in GTA 6 Hit Different",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/zC8ujShM7V8/hqdefault.jpg"
-  },
-  {
-   "id": "hSTwjOjcbbU",
-   "title": "GTA 6 Chapter 1 FINALE: I Have No Idea What's Coming (Blind Playthroug",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/hSTwjOjcbbU/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
