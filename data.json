@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-05T10:06:05.025Z",
- "live": true,
+ "updatedAt": "2026-12-06T01:06:07.815Z",
+ "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 117,
+  "current": 118,
   "target": 150
  },
  "top": [
   {
    "name": "StreamStickers",
-   "xp": 1230,
+   "xp": 1290,
    "rank": "3-Star Wanted"
   },
   {
@@ -78,15 +78,32 @@
   "Games pop up on the left · type !games",
   "Neon Cash = your XP · climb 6 star ranks · type !rank"
  ],
- "stats": {
-  "startedAt": "2026-12-05T10:05:49.000Z",
-  "deaths": 0,
-  "crashes": 0,
-  "heatRecord": 1,
-  "spotlights": 0,
-  "chatters": 0
- },
+ "stats": null,
  "promos": [
+  {
+   "id": "o1GH4XAy29g",
+   "title": "GTA 6 dirt bike race: 14th to 1st",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/o1GH4XAy29g/hqdefault.jpg"
+  },
+  {
+   "id": "v8JcjzsX9UM",
+   "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
+   "short": false,
+   "thumb": "https://i.ytimg.com/vi/v8JcjzsX9UM/hqdefault.jpg"
+  },
+  {
+   "id": "BR0YaaLi-oc",
+   "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
+   "short": false,
+   "thumb": "https://i.ytimg.com/vi/BR0YaaLi-oc/hqdefault.jpg"
+  },
+  {
+   "id": "l9_f9-qzJ8k",
+   "title": "5 stars. Can they catch us? | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/l9_f9-qzJ8k/hqdefault.jpg"
+  },
   {
    "id": "JJUbwtpMf7s",
    "title": "How far would you go for love? Lucia & Jason | GTA 6",
@@ -110,30 +127,6 @@
    "title": "Donnie Breaks Every Safety Rule in GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/lZPt9osAcKE/hqdefault.jpg"
-  },
-  {
-   "id": "y3wxuhW2bUo",
-   "title": "Stealing the Vapid Dominator in GTA 6: Chapter 2 Blind Playthrough LIV",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/y3wxuhW2bUo/hqdefault.jpg"
-  },
-  {
-   "id": "iEJO0vhL8os",
-   "title": "Stealing the Vapid Dominator in GTA 6: Chapter 2 Blind Playthrough LIV",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/iEJO0vhL8os/hqdefault.jpg"
-  },
-  {
-   "id": "1MaFlf6gWBA",
-   "title": "5 Reasons Men Fall For Lucia | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/1MaFlf6gWBA/hqdefault.jpg"
-  },
-  {
-   "id": "lV4T_rlh8ds",
-   "title": "GTA 6 Chapter 2 BEGINS: I Have No Idea What's Coming (Blind Playthroug",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/lV4T_rlh8ds/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
