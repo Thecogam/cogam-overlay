@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-06T17:20:57.890Z",
+ "updatedAt": "2026-12-06T17:33:08.969Z",
  "live": true,
  "goal": {
   "label": "Follower goal",
-  "current": 120,
+  "current": 121,
   "target": 150
  },
  "top": [
   {
    "name": "StreamStickers",
-   "xp": 1420,
+   "xp": 1430,
    "rank": "3-Star Wanted"
   },
   {
@@ -28,12 +28,17 @@
    "rank": "1-Star Rookie"
   },
   {
-   "name": "GhettoGuardNer",
-   "xp": 72,
+   "name": "drgnscle",
+   "xp": 100,
    "rank": "1-Star Rookie"
   }
  ],
  "latest": [
+  {
+   "type": "follow",
+   "name": "drgnscle",
+   "at": "2026-12-06T17:29:32.924Z"
+  },
   {
    "type": "follow",
    "name": "kawaiixoxz",
