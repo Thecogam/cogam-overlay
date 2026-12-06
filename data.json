@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T21:10:20.352Z",
+ "updatedAt": "2026-12-07T02:13:30.454Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -96,6 +96,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "EpQLyRFJoi4",
+   "title": "Every couple building furniture | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/EpQLyRFJoi4/hqdefault.jpg"
+  },
+  {
    "id": "kudANuZZz7k",
    "title": "How Lucia reacts when the bank says no | GTA 6",
    "short": true,
@@ -136,12 +142,6 @@
    "title": "How far would you go for love? Lucia & Jason | GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/JJUbwtpMf7s/hqdefault.jpg"
-  },
-  {
-   "id": "vdqTVtwje04",
-   "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/vdqTVtwje04/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
