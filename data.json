@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T11:13:11.472Z",
+ "updatedAt": "2026-12-06T12:20:39.519Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -81,6 +81,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "ly_UWa0L-6o",
+   "title": "They thought Lucia was the easy one | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/ly_UWa0L-6o/hqdefault.jpg"
+  },
+  {
    "id": "o1GH4XAy29g",
    "title": "GTA 6 dirt bike race: 14th to 1st",
    "short": true,
@@ -121,12 +127,6 @@
    "title": "Brian Is the Worst Boss in GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/QWnWuYeM7gA/hqdefault.jpg"
-  },
-  {
-   "id": "lZPt9osAcKE",
-   "title": "Donnie Breaks Every Safety Rule in GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/lZPt9osAcKE/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
