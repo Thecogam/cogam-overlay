@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-06T14:20:11.646Z",
- "live": false,
+ "updatedAt": "2026-12-06T17:20:57.890Z",
+ "live": true,
  "goal": {
   "label": "Follower goal",
-  "current": 118,
+  "current": 120,
   "target": 150
  },
  "top": [
   {
    "name": "StreamStickers",
-   "xp": 1290,
+   "xp": 1420,
    "rank": "3-Star Wanted"
   },
   {
@@ -28,8 +28,8 @@
    "rank": "1-Star Rookie"
   },
   {
-   "name": "hideousraytrc",
-   "xp": 52,
+   "name": "GhettoGuardNer",
+   "xp": 72,
    "rank": "1-Star Rookie"
   }
  ],
@@ -78,7 +78,14 @@
   "Games pop up on the left · type !games",
   "Neon Cash = your XP · climb 6 star ranks · type !rank"
  ],
- "stats": null,
+ "stats": {
+  "startedAt": "2026-12-06T16:12:34.000Z",
+  "deaths": 0,
+  "crashes": 0,
+  "heatRecord": 1,
+  "spotlights": 0,
+  "chatters": 4
+ },
  "promos": [
   {
    "id": "ly_UWa0L-6o",
