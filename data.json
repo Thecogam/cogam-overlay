@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-06T19:35:03.382Z",
+ "updatedAt": "2026-12-06T20:44:00.568Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 123,
+  "current": 124,
   "target": 150
  },
  "top": [
@@ -34,6 +34,11 @@
   }
  ],
  "latest": [
+  {
+   "type": "follow",
+   "name": "zefriz87",
+   "at": "2026-12-06T20:15:06.815Z"
+  },
   {
    "type": "follow",
    "name": "losharaez",
@@ -91,6 +96,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "kudANuZZz7k",
+   "title": "How Lucia reacts when the bank says no | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/kudANuZZz7k/hqdefault.jpg"
+  },
+  {
    "id": "ly_UWa0L-6o",
    "title": "They thought Lucia was the easy one | GTA 6",
    "short": true,
@@ -131,12 +142,6 @@
    "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
    "short": false,
    "thumb": "https://i.ytimg.com/vi/vdqTVtwje04/hqdefault.jpg"
-  },
-  {
-   "id": "QWnWuYeM7gA",
-   "title": "Brian Is the Worst Boss in GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/QWnWuYeM7gA/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
