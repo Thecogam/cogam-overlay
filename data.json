@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-06T17:33:08.969Z",
- "live": true,
+ "updatedAt": "2026-12-06T18:38:22.611Z",
+ "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 121,
+  "current": 123,
   "target": 150
  },
  "top": [
   {
    "name": "StreamStickers",
-   "xp": 1430,
+   "xp": 1440,
    "rank": "3-Star Wanted"
   },
   {
@@ -34,6 +34,11 @@
   }
  ],
  "latest": [
+  {
+   "type": "follow",
+   "name": "losharaez",
+   "at": "2026-12-06T17:54:48.023Z"
+  },
   {
    "type": "follow",
    "name": "drgnscle",
@@ -83,14 +88,7 @@
   "Games pop up on the left · type !games",
   "Neon Cash = your XP · climb 6 star ranks · type !rank"
  ],
- "stats": {
-  "startedAt": "2026-12-06T16:12:34.000Z",
-  "deaths": 0,
-  "crashes": 0,
-  "heatRecord": 1,
-  "spotlights": 0,
-  "chatters": 4
- },
+ "stats": null,
  "promos": [
   {
    "id": "ly_UWa0L-6o",
