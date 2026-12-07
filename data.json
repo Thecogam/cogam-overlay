@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-07T04:33:37.770Z",
+ "updatedAt": "2026-12-07T09:18:18.295Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 125,
+  "current": 124,
   "target": 150
  },
  "top": [
@@ -101,6 +101,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "38VuQA6-e_g",
+   "title": "GTA 6 Chapter 3 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
+   "short": false,
+   "thumb": "https://i.ytimg.com/vi/38VuQA6-e_g/hqdefault.jpg"
+  },
+  {
    "id": "EpQLyRFJoi4",
    "title": "Every couple building furniture | GTA 6",
    "short": true,
@@ -141,12 +147,6 @@
    "title": "5 stars. Can they catch us? | GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/l9_f9-qzJ8k/hqdefault.jpg"
-  },
-  {
-   "id": "JJUbwtpMf7s",
-   "title": "How far would you go for love? Lucia & Jason | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/JJUbwtpMf7s/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
