@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T09:18:18.295Z",
+ "updatedAt": "2026-12-07T09:53:13.414Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -101,6 +101,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "bFplvsX9As0",
+   "title": "She said \"a few seconds\" | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/bFplvsX9As0/hqdefault.jpg"
+  },
+  {
    "id": "38VuQA6-e_g",
    "title": "GTA 6 Chapter 3 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
    "short": false,
@@ -141,12 +147,6 @@
    "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
    "short": false,
    "thumb": "https://i.ytimg.com/vi/BR0YaaLi-oc/hqdefault.jpg"
-  },
-  {
-   "id": "l9_f9-qzJ8k",
-   "title": "5 stars. Can they catch us? | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/l9_f9-qzJ8k/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
