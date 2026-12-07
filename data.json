@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-07T03:48:56.537Z",
+ "updatedAt": "2026-12-07T04:33:37.770Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 124,
+  "current": 125,
   "target": 150
  },
  "top": [
@@ -34,6 +34,11 @@
   }
  ],
  "latest": [
+  {
+   "type": "follow",
+   "name": "iAsada",
+   "at": "2026-12-07T04:19:30.570Z"
+  },
   {
    "type": "follow",
    "name": "zefriz87",
