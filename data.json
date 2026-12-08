@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-08T05:25:07.695Z",
+ "updatedAt": "2026-12-08T14:14:36.550Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -101,6 +101,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "3nxzKsftXG0",
+   "title": "She hates her job so much | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/3nxzKsftXG0/hqdefault.jpg"
+  },
+  {
    "id": "HqTjGpNN_4A",
    "title": "Lucia vs her parole officer | GTA 6",
    "short": true,
@@ -141,12 +147,6 @@
    "title": "GTA 6 dirt bike race: 14th to 1st",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/o1GH4XAy29g/hqdefault.jpg"
-  },
-  {
-   "id": "v8JcjzsX9UM",
-   "title": "GTA 6 Chapter 2 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/v8JcjzsX9UM/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
