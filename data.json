@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-08T14:31:46.909Z",
+ "updatedAt": "2026-12-08T21:21:37.220Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 124,
+  "current": 125,
   "target": 150
  },
  "top": [
@@ -101,6 +101,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "FQmbIgPlsLc",
+   "title": "What did you pick Lucia up in? | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/FQmbIgPlsLc/hqdefault.jpg"
+  },
+  {
    "id": "3nxzKsftXG0",
    "title": "She hates her job so much | GTA 6",
    "short": true,
@@ -141,12 +147,6 @@
    "title": "They thought Lucia was the easy one | GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/ly_UWa0L-6o/hqdefault.jpg"
-  },
-  {
-   "id": "o1GH4XAy29g",
-   "title": "GTA 6 dirt bike race: 14th to 1st",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/o1GH4XAy29g/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
