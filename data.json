@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-09T14:54:09.774Z",
+ "updatedAt": "2026-12-10T04:54:44.470Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 125,
+  "current": 126,
   "target": 150
  },
  "top": [
@@ -101,6 +101,24 @@
  "stats": null,
  "promos": [
   {
+   "id": "62Cw9JZgve0",
+   "title": "My biggest regret was shaking his hand | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/62Cw9JZgve0/hqdefault.jpg"
+  },
+  {
+   "id": "rTZhEbLdV9s",
+   "title": "The boss's wife has one gun tip | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/rTZhEbLdV9s/hqdefault.jpg"
+  },
+  {
+   "id": "skpHS5Mhwus",
+   "title": "They took him fishing. He thinks it's a hit | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/skpHS5Mhwus/hqdefault.jpg"
+  },
+  {
    "id": "FQmbIgPlsLc",
    "title": "What did you pick Lucia up in? | GTA 6",
    "short": true,
@@ -129,24 +147,6 @@
    "title": "GTA 6 Chapter 3 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
    "short": false,
    "thumb": "https://i.ytimg.com/vi/38VuQA6-e_g/hqdefault.jpg"
-  },
-  {
-   "id": "EpQLyRFJoi4",
-   "title": "Every couple building furniture | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/EpQLyRFJoi4/hqdefault.jpg"
-  },
-  {
-   "id": "kudANuZZz7k",
-   "title": "How Lucia reacts when the bank says no | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/kudANuZZz7k/hqdefault.jpg"
-  },
-  {
-   "id": "ly_UWa0L-6o",
-   "title": "They thought Lucia was the easy one | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/ly_UWa0L-6o/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
