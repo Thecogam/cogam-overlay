@@ -1,15 +1,15 @@
 {
- "updatedAt": "2026-12-10T18:17:36.959Z",
- "live": true,
+ "updatedAt": "2026-12-10T22:47:43.219Z",
+ "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 126,
+  "current": 127,
   "target": 150
  },
  "top": [
   {
    "name": "StreamStickers",
-   "xp": 1450,
+   "xp": 1740,
    "rank": "3-Star Wanted"
   },
   {
@@ -36,6 +36,11 @@
  "latest": [
   {
    "type": "follow",
+   "name": "docbond",
+   "at": "2026-12-10T19:29:59.825Z"
+  },
+  {
+   "type": "follow",
    "name": "iAsada",
    "at": "2026-12-07T04:19:30.570Z"
   },
@@ -58,11 +63,6 @@
    "type": "follow",
    "name": "kawaiixoxz",
    "at": "2026-12-04T17:09:00.899Z"
-  },
-  {
-   "type": "follow",
-   "name": "itsl5ke",
-   "at": "2026-12-04T16:36:49.658Z"
   }
  ],
  "subGoal": {
@@ -98,15 +98,14 @@
   "Games pop up on the left · type !games",
   "Neon Cash = your XP · climb 6 star ranks · type !rank"
  ],
- "stats": {
-  "startedAt": "2026-12-10T18:17:18.000Z",
-  "deaths": 0,
-  "crashes": 0,
-  "heatRecord": 0,
-  "spotlights": 0,
-  "chatters": 0
- },
+ "stats": null,
  "promos": [
+  {
+   "id": "jL4RhnFsM7U",
+   "title": "GTA 6 Chapter 3 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
+   "short": false,
+   "thumb": "https://i.ytimg.com/vi/jL4RhnFsM7U/hqdefault.jpg"
+  },
   {
    "id": "62Cw9JZgve0",
    "title": "My biggest regret was shaking his hand | GTA 6",
@@ -148,12 +147,6 @@
    "title": "She said \"a few seconds\" | GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/bFplvsX9As0/hqdefault.jpg"
-  },
-  {
-   "id": "38VuQA6-e_g",
-   "title": "GTA 6 Chapter 3 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
-   "short": false,
-   "thumb": "https://i.ytimg.com/vi/38VuQA6-e_g/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
