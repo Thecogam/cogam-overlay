@@ -195,7 +195,7 @@
     <div class="lb tube c"><div class="title"><i>★</i>Top crew<span class="hint">chat = XP · !rank</span></div><ol data-lb><li><span class="p">–</span><span>Crew loading…</span><span class="r"></span></li></ol></div>
     <div class="chat tube"><div class="title"><i>★</i>Chat<span class="hint">new? type !help</span></div><div class="list" data-chat></div></div>
     <div class="watch tube hide" data-watch><i></i><b data-watch-n>0</b> watching live</div>
-    <div class="stats hide" data-stats><span title="time live">⏱ <b data-st-time>0:00</b></span><span title="deaths">💀 <b data-st-deaths>0</b></span><span title="crashes">💥 <b data-st-crashes>0</b></span><span title="Heat record">🔥 <b data-st-heat>0</b>★</span><span title="Spotlights">🔦 <b data-st-spot>0</b></span></div>
+    <div class="stats hide" data-stats><span title="time live">⏱ <b data-st-time>0:00</b></span><span title="deaths">💀 <b data-st-deaths>0</b></span><span title="busted">🚔 <b data-st-busted>0</b></span><span title="Heat record">🔥 <b data-st-heat>0</b>★</span><span title="Spotlights">🔦 <b data-st-spot>0</b></span></div>
     <div class="ticker tube c"><span class="tag">Latest</span><span class="item" data-ticker>Welcome to the stream</span></div>
     <div class="games">
       <div class="card tube c siege hide" data-siege><div class="k">🚁 Chopper siege · !hit</div><div class="hp"><span data-hp style="width:100%"></span></div><div class="s" data-hp-text></div></div>
@@ -338,12 +338,12 @@
   const placeGames = () => { const g = $('.goal'); $('.games').style.top = `${g.offsetTop + g.offsetHeight + 10}px`; };
   setTimeout(placeGames, 500);
   // session stats card (data.json gives the baseline; bot messages update it instantly)
-  const ST = { startedAt: 0, deaths: 0, crashes: 0, heat: 0, spot: 0, live: false };
+  const ST = { startedAt: 0, deaths: 0, busted: 0, heat: 0, spot: 0, live: false };
   const paintStats = (bump) => {
     const el = $('[data-stats]');
     if (!ST.live && !DEMO) { el.classList.add('hide'); return; }
     el.classList.remove('hide');
-    $('[data-st-deaths]').textContent = ST.deaths; $('[data-st-crashes]').textContent = ST.crashes;
+    $('[data-st-deaths]').textContent = ST.deaths; $('[data-st-busted]').textContent = ST.busted;
     $('[data-st-heat]').textContent = Math.max(ST.heat, stars); $('[data-st-spot]').textContent = ST.spot;
     if (bump) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   };
@@ -428,7 +428,7 @@
     }
     else if (text.startsWith('📸')) alert('toast', 'Crew photo', 'Photo-mode shot for the Spotlight crew 📸', '', 5000);
     else if ((m = text.match(/^💀 Death #(\d+)/))) { ST.deaths = Number(m[1]); paintStats(true); }
-    else if ((m = text.match(/^💥 Crash #(\d+)/))) { ST.crashes = Number(m[1]); paintStats(true); }
+    else if ((m = text.match(/^🚔 Busted #(\d+)/))) { ST.busted = Number(m[1]); paintStats(true); }
     else if ((m = text.match(/^🎨 THEME ([\w-]+) ·/))) { applyTheme(m[1]); alert('small', 'Vibe picked by chat', m[1].replace(/-/g, ' ').toUpperCase(), 'New overlay vibe'); }
     else if ((m = text.match(/^🚓 (\S+) ·/))) fxSiren();
     else if ((m = text.match(/^💬 (\S+): (.+)$/))) fxBubble(m[1], m[2]);
@@ -440,7 +440,7 @@
     else if ((m = text.match(/^🎱 Bingo square: "(.+?)"/))) alert('toast', 'Bingo square', `✅ ${m[1]} · type !bingo`, '', 3500);
     else if (/^🏁 MISSION BET is live/.test(text)) alert('small', 'Mission bet', 'Bet your channel points', 'Done in under 10 minutes?');
     else if ((m = text.match(/^🏁 Mission done in ([\d.]+) minutes: (YES|NO)/))) alert('small', 'Mission bet settled', `${m[2]} wins`, `${m[1]} minutes`);
-    else if ((m = text.match(/^🎲 (DEATHS|CRASHES) POOL: final count (\d+)\. Winners?: (.+)$/))) alert('medium', `${m[1].toLowerCase()} pool · ${m[2]}`, m[3].split(' (')[0], 'closest guess takes the pot');
+    else if ((m = text.match(/^🎲 (DEATHS|BUSTED|CRASHES) POOL: final count (\d+)\. Winners?: (.+)$/))) alert('medium', `${m[1].toLowerCase()} pool · ${m[2]}`, m[3].split(' (')[0], 'closest guess takes the pot');
     else if ((m = text.match(/^🏆 Quote of the stream: "(.+?)"/))) alert('medium', 'Quote of the stream', `“${m[1].slice(0, 60)}”`, 'Into the Hall of Fame');
     // channel-point rewards (show-only)
     else if ((m = text.match(/^🚗 (\S+) named the ride: "(.+?)"/))) alert('small', `Ride named by ${m[1]}`, `🚗 ${m[2]}`, 'just for fun');
@@ -545,9 +545,9 @@
       ST.live = Boolean(d.live && d.stats);
       if (d.stats) {
         const started = d.stats.startedAt ? Date.parse(d.stats.startedAt) : ST.startedAt;
-        if (started && ST.startedAt && started !== ST.startedAt) Object.assign(ST, { deaths: 0, crashes: 0, heat: 0, spot: 0 });   // new stream
+        if (started && ST.startedAt && started !== ST.startedAt) Object.assign(ST, { deaths: 0, busted: 0, heat: 0, spot: 0 });   // new stream
         ST.startedAt = started;
-        ST.deaths = Math.max(ST.deaths, d.stats.deaths || 0); ST.crashes = Math.max(ST.crashes, d.stats.crashes || 0);
+        ST.deaths = Math.max(ST.deaths, d.stats.deaths || 0); ST.busted = Math.max(ST.busted, d.stats.busted || 0);
         ST.heat = Math.max(ST.heat, d.stats.heatRecord || 0); ST.spot = Math.max(ST.spot, d.stats.spotlights || 0);
       }
       paintStats(false);
@@ -591,7 +591,7 @@
   if (DEMO) {
     const say = (s, d) => setTimeout(() => onLine(`@display-name=CogamCrew :thecogam!thecogam@thecogam.tmi.twitch.tv PRIVMSG #${CHANNEL} :${BOT} ${s}`), d);
     const chat = (n, s, d, extra = '') => setTimeout(() => onLine(`@display-name=${n};color=#ff8fc4${extra} :${n.toLowerCase()}!x@x.tmi.twitch.tv PRIVMSG #${CHANNEL} :${s}`), d);
-    Object.assign(ST, { startedAt: Date.now() - 3_725_000, deaths: 3, crashes: 1, heat: 4, spot: 0 }); paintStats(false);
+    Object.assign(ST, { startedAt: Date.now() - 3_725_000, deaths: 3, busted: 1, heat: 4, spot: 0 }); paintStats(false);
     say('💀 Death #4. Gravity wins again.', 18000);
     ['NO WAY', 'lets go', 'that jump was insane', 'W', 'clip it'].forEach((s, i) => chat(`viewer${i}`, s, 800 + i * 500));
     say('➕ nightrider_77 · New follower: nightrider_77! That\'s one more witness to the driving.', 3000);
