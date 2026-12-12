@@ -169,6 +169,7 @@
   @keyframes cg-slip { 0%{opacity:1;transform:translateY(0) rotate(3deg)} 30%{transform:translateY(40px) rotate(-1deg)} 60%{transform:translateY(110px) rotate(2.5deg)}
     88%{opacity:1;transform:translateY(190px) rotate(-.5deg)} 100%{opacity:0;transform:translateY(230px) rotate(1deg)} }
   /* Session stats card: deliberately quiet (no glow pulse), bottom-right under chat, clear of the GTA minimap */
+  #cg .watch { position:absolute; right:44px; top:92px; padding:6px 14px; display:flex; gap:8px; align-items:center; font-size:18px; color:#d9cdf5; white-space:nowrap; } #cg .watch b { color:#fff; font-weight:700; font-variant-numeric:tabular-nums; } #cg .watch i { width:10px; height:10px; border-radius:50%; background:#ff2e4d; box-shadow:0 0 10px #ff2e4d; animation:cg-live 1.6s ease-in-out infinite; } @keyframes cg-live { 50% { opacity:.35; } }
   #cg .stats { position:absolute; right:44px; top:846px; width:380px; padding:8px 14px; display:flex; justify-content:space-between; align-items:center;
     border:2px solid rgba(25,227,255,.45); border-radius:14px; background:rgba(12,7,32,.5); opacity:.78; font-size:15px; color:#d9cdf5; font-variant-numeric:tabular-nums; }
   #cg .stats span { display:flex; gap:5px; align-items:center; white-space:nowrap; } #cg .stats b { color:#fff; font-weight:700; }
@@ -193,6 +194,7 @@
     <div class="heat tube"><div class="title" style="font-size:14px">Chat heat · !heat</div><div class="stars" data-heat>${starRow()}</div><div class="next" data-next></div><div class="crew" data-crew></div></div>
     <div class="lb tube c"><div class="title"><i>★</i>Top crew<span class="hint">chat = XP · !rank</span></div><ol data-lb><li><span class="p">–</span><span>Crew loading…</span><span class="r"></span></li></ol></div>
     <div class="chat tube"><div class="title"><i>★</i>Chat<span class="hint">new? type !help</span></div><div class="list" data-chat></div></div>
+    <div class="watch tube hide" data-watch><i></i><b data-watch-n>0</b> watching live</div>
     <div class="stats hide" data-stats><span title="time live">⏱ <b data-st-time>0:00</b></span><span title="deaths">💀 <b data-st-deaths>0</b></span><span title="crashes">💥 <b data-st-crashes>0</b></span><span title="Heat record">🔥 <b data-st-heat>0</b>★</span><span title="Spotlights">🔦 <b data-st-spot>0</b></span></div>
     <div class="ticker tube c"><span class="tag">Latest</span><span class="item" data-ticker>Welcome to the stream</span></div>
     <div class="games">
@@ -305,6 +307,13 @@
   });
   const chime = () => tone((ac) => { const t = ac.currentTime; [880, 1320, 1760].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f;
     g.gain.setValueAtTime(0.05, t + i * 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.5); o.connect(g).connect(ac.destination); o.start(t + i * 0.08); o.stop(t + i * 0.08 + 0.5); }); });
+  // New follower: a short, soft two-note "ding" (owner 12 Dec). Subs and gifts use the chime.
+  const ding = () => tone((ac) => { const t = ac.currentTime; [[784, 0], [1175, 0.11]].forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.05, t + d + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.45); o.connect(g).connect(ac.destination); o.start(t + d); o.stop(t + d + 0.5); }); });
+  // Follower goal: the data file gives the count; follows seen in chat since that file was written are added at once.
+  const GOAL = { current: null, target: null, pending: [] };
+  const paintGoal = () => { if (GOAL.current === null) return; const n = GOAL.current + GOAL.pending.length;
+    $('[data-goal-now]').textContent = n; $('[data-goal-target]').textContent = GOAL.target; $('[data-goal-bar]').style.width = `${Math.min(100, n / GOAL.target * 100)}%`; };
   const fxLayer = () => $('[data-fx]');
   const tmp = (el, ms) => { fxLayer().appendChild(el); setTimeout(() => el.remove(), ms); };
   const fxSiren = () => { const d = document.createElement('div'); d.className = 'siren'; tmp(d, 3000); chirp(); };
@@ -404,7 +413,7 @@
     const text = raw.slice(BOT.length).trim();
     chatLine('', '', text, true);
     let m;
-    if ((m = text.match(/^➕ (\S+) ·/))) { alert('small', 'New follower', m[1], 'joined the crew'); boost += 0.5; }
+    if ((m = text.match(/^➕ (\S+) ·/))) { alert('small', 'New follower', m[1], 'joined the crew'); boost += 0.5; ding(); GOAL.pending.push(Date.now()); paintGoal(); }
     else if ((m = text.match(/^⭐ (\S+) → (.+?) ·/))) alert('toast', 'Rank up', `${m[1]} · ${m[2]}`, '', 3000);
     else if (text.startsWith('🔥')) { stars = 6; paintHeat(); alert('full', 'Chat heat maxed', 'SIX STARS', 'stars', 5000); setTimeout(() => { boost = 0; }, 5000); }
     // Heat ladder v2 markers from the engine (the engine is the source of truth for unlocks)
@@ -480,12 +489,12 @@
     if (kind === 'announcement') { if (text.startsWith(BOT)) botMessage(text); return; }
     if (kind === 'sub' || kind === 'resub') {
       const months = Number(t['msg-param-cumulative-months'] || 1);
-      alert('medium', kind === 'sub' ? 'New subscriber' : `Resub · ${months} months`, name, 'Welcome to the crew');
+      alert('medium', kind === 'sub' ? 'New subscriber' : `Resub · ${months} months`, name, 'Welcome to the crew'); chime();
       boost += 1; siegeDamage(GAME.subDamage); addHeat(name, 50); fxBurst(960, 620, 50); chime();
     }
     if (kind === 'submysterygift' || kind === 'subgift') {
       const n = Number(t['msg-param-mass-gift-count'] || 1);
-      if (kind === 'submysterygift' || !t['msg-param-origin-id']) alert('medium', `${n} gift sub${n > 1 ? 's' : ''}`, name, 'Absolute legend');
+      if (kind === 'submysterygift' || !t['msg-param-origin-id']) alert('medium', `${n} gift sub${n > 1 ? 's' : ''}`, name, 'Absolute legend'); chime();
       boost += 1;
       // A gift bomb arrives as one submysterygift plus one subgift per recipient (tagged with origin-id): count it once.
       if (kind === 'submysterygift') { siegeDamage(GAME.subDamage * n); addHeat(name, 50 * n); if (n >= 5) fxRain(Math.min(60, 12 * n), ['💸', '💵', '💰', '💎']); else fxBurst(960, 620, 40); }
@@ -519,8 +528,10 @@
       const d = window.COGAM_DATA || await (await fetch(`${DATA_URL}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' })).json();
       if (d.goal) {
         $('[data-goal-label]').textContent = d.goal.label || 'Follower goal';
-        $('[data-goal-now]').textContent = d.goal.current; $('[data-goal-target]').textContent = d.goal.target;
-        $('[data-goal-bar]').style.width = `${Math.min(100, d.goal.current / d.goal.target * 100)}%`;
+        GOAL.current = d.goal.current; GOAL.target = d.goal.target;
+        const at = Date.parse(d.updatedAt || '') || 0;
+        GOAL.pending = GOAL.pending.filter((t) => t > at - 15000);   // follows the data file already counted drop out
+        paintGoal();
       }
       if (d.subGoal && d.subGoal.target) {
         show($('[data-subgoal]'));
@@ -529,6 +540,8 @@
         $('[data-sg-reward]').textContent = `→ ${d.subGoal.reward}`;
       }
       placeGames();
+      const wn = d.viewers && Number.isFinite(d.viewers.total) ? d.viewers.total : null;
+      if (d.live && wn !== null) { $('[data-watch-n]').textContent = wn; $('[data-watch]').classList.remove('hide'); } else $('[data-watch]').classList.add('hide');
       ST.live = Boolean(d.live && d.stats);
       if (d.stats) {
         const started = d.stats.startedAt ? Date.parse(d.stats.startedAt) : ST.startedAt;
