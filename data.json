@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-12T12:46:08.052Z",
+ "updatedAt": "2026-12-12T13:02:56.771Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 129,
+  "current": 130,
   "target": 150
  },
  "top": [
@@ -99,6 +99,7 @@
   "Neon Cash = your XP · climb 6 star ranks · type !rank"
  ],
  "stats": null,
+ "viewers": null,
  "promos": [
   {
    "id": "ExXAHGCesHU",
