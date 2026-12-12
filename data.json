@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T09:51:12.158Z",
+ "updatedAt": "2026-12-12T12:46:08.052Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -101,6 +101,12 @@
  "stats": null,
  "promos": [
   {
+   "id": "ExXAHGCesHU",
+   "title": "He pulled a gun on his old doctor (and the dog) | GTA 6",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/ExXAHGCesHU/hqdefault.jpg"
+  },
+  {
    "id": "jL4RhnFsM7U",
    "title": "GTA 6 Chapter 3 LIVE: First Time Blind Playthrough on Xbox + Chat Game",
    "short": false,
@@ -141,12 +147,6 @@
    "title": "Lucia vs her parole officer | GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/HqTjGpNN_4A/hqdefault.jpg"
-  },
-  {
-   "id": "bFplvsX9As0",
-   "title": "She said \"a few seconds\" | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/bFplvsX9As0/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
