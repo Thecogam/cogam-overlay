@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T07:15:50.730Z",
+ "updatedAt": "2026-12-13T08:22:50.362Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
@@ -102,6 +102,12 @@
  "viewers": null,
  "promos": [
   {
+   "id": "QFQMk1-FTrA",
+   "title": "GTA 6 Chapter 3 LIVE: Blind Playthrough, Every Death Counted + Chat Ga",
+   "short": false,
+   "thumb": "https://i.ytimg.com/vi/QFQMk1-FTrA/hqdefault.jpg"
+  },
+  {
    "id": "ExXAHGCesHU",
    "title": "He pulled a gun on his old doctor (and the dog) | GTA 6",
    "short": true,
@@ -142,12 +148,6 @@
    "title": "She hates her job so much | GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/3nxzKsftXG0/hqdefault.jpg"
-  },
-  {
-   "id": "HqTjGpNN_4A",
-   "title": "Lucia vs her parole officer | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/HqTjGpNN_4A/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
