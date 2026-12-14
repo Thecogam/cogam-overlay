@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-14T15:36:32.540Z",
+ "updatedAt": "2026-12-14T17:15:28.018Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 132,
+  "current": 133,
   "target": 150
  },
  "top": [
@@ -36,6 +36,11 @@
  "latest": [
   {
    "type": "follow",
+   "name": "flashp_1",
+   "at": "2026-12-14T16:49:14.308Z"
+  },
+  {
+   "type": "follow",
    "name": "aczilla164",
    "at": "2026-12-13T06:56:37.210Z"
   },
@@ -58,11 +63,6 @@
    "type": "follow",
    "name": "losharaez",
    "at": "2026-12-06T17:54:48.023Z"
-  },
-  {
-   "type": "follow",
-   "name": "drgnscle",
-   "at": "2026-12-06T17:29:32.924Z"
   }
  ],
  "subGoal": {
