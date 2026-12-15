@@ -1,9 +1,9 @@
 {
- "updatedAt": "2026-12-15T04:51:23.095Z",
+ "updatedAt": "2026-12-15T15:52:21.231Z",
  "live": false,
  "goal": {
   "label": "Follower goal",
-  "current": 134,
+  "current": 133,
   "target": 150
  },
  "top": [
@@ -102,6 +102,12 @@
  "viewers": null,
  "promos": [
   {
+   "id": "UBF6BQUfSkE",
+   "title": "Unstoppable, but every lyric is inside GTA 6 |",
+   "short": true,
+   "thumb": "https://i.ytimg.com/vi/UBF6BQUfSkE/hqdefault.jpg"
+  },
+  {
    "id": "shRiRidIDpg",
    "title": "Nothing prepared me for Yago’s confession | GTA 6",
    "short": true,
@@ -142,12 +148,6 @@
    "title": "They took him fishing. He thinks it's a hit | GTA 6",
    "short": true,
    "thumb": "https://i.ytimg.com/vi/skpHS5Mhwus/hqdefault.jpg"
-  },
-  {
-   "id": "FQmbIgPlsLc",
-   "title": "What did you pick Lucia up in? | GTA 6",
-   "short": true,
-   "thumb": "https://i.ytimg.com/vi/FQmbIgPlsLc/hqdefault.jpg"
   }
  ],
  "yt": "youtube.com/@thecogam"
