@@ -60,7 +60,7 @@ body.editing .editnote{display:block}
 </style>
 <div class="bar">
   <div class="wrap">
-    <nav aria-label="Sections"><a href="#days">Days</a><a href="#book">Bookings</a><a href="#night">Nightlife</a><a href="#tips">Tips</a><a href="#share">Share</a></nav>
+    <nav aria-label="Sections"><a href="#days">Days</a><a href="#places">Places and clubs</a><a href="#book">Bookings</a><a href="#tips">Tips</a><a href="#share">Share</a></nav>
     <div class="tools">
       <input id="q" type="search" placeholder="Search the plan" aria-label="Search the plan">
       <button id="undo" type="button">Undo</button>
@@ -113,6 +113,30 @@ body.editing .x,body.editing .add{display:inline-block}
 </section>
 
 <style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}
+.chips button{flex:none}
+.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ph h3{font-size:clamp(26px,5vw,40px)}
+.ph span{color:var(--mute);font-weight:600}
+.must{background:var(--sun);color:#1b1410;border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.must h4,.pbox h4{margin:0 0 8px;font-family:Syne,sans-serif;font-size:20px}
+.must .it{grid-template-columns:22px minmax(0,1fr) auto}
+.must .x{color:#1b1410}
+.pcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.pbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.clubs{display:grid;gap:10px}
+.club{border:1px solid var(--line);border-radius:12px;padding:10px 40px 10px 12px;position:relative}
+.club b{font-family:Syne,sans-serif;font-size:17px;display:block}
+.club .x{position:absolute;top:4px;right:4px}
+</style>
+<section id="places">
+  <h2>Every place: see, party, don't miss</h2>
+  <div class="chips" id="chips" role="group" aria-label="Choose a place"></div>
+  <div id="place"></div>
+</section>
+
+<style>
 .prog{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 16px}
 .prog i{display:block;height:100%;background:var(--sea);width:0}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
@@ -123,19 +147,6 @@ body.editing .x,body.editing .add{display:inline-block}
   <p id="bookStat" style="margin:0;font-weight:600"></p>
   <div class="prog"><i id="bookBar"></i></div>
   <div class="box"><ul class="items" id="bookList"></ul><button class="add" type="button" data-add="book">+ Add a booking</button></div>
-</section>
-
-<style>
-.clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.club{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
-.club b{font-family:Syne,sans-serif;font-size:19px;display:block}
-.club .w{color:var(--sea);font-weight:600;font-size:14px;margin:2px 0 6px}
-.club .x{position:absolute;top:6px;right:6px}
-</style>
-<section id="night">
-  <h2>Nightlife cheat sheet</h2>
-  <div class="clubs" id="nightList"></div>
-  <button class="add" type="button" data-add="night">+ Add a spot</button>
 </section>
 
 <section id="tips">
@@ -155,7 +166,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
   <div class="grid2">
     <div class="box">
       <p><b>Send your plan to a friend.</b> Copy the plan code and send it on WhatsApp. They open this page, paste it into the box on the right and get your exact version, ticks and choices included.</p>
-      <div class="row"><button type="button" id="copy">Copy plan code</button><button type="button" id="reset">Reset to original</button></div>
+      <div class="row"><button type="button" id="copy">Copy plan code</button><button type="button" id="reset">Reset to original</button><button type="button" id="oldBtn" hidden>Restore my edits from the earlier version</button></div>
     </div>
     <div class="box">
       <p><b>Load a plan code.</b> Paste a code someone sent you. It replaces the plan in this browser.</p>
@@ -181,34 +192,46 @@ const ORIGINAL = {
   {d:"Thu 24 Dec",p:"Koh Phangan",h:"Full Moon Party, Christmas Eve",s:"Book",party:1,items:["Beach and rest during the day","Buy neon clothes and body paint in Haad Rin","Full Moon Party on Haad Rin Nok (Sunrise Beach), about 9 PM to sunrise","Entry around 200 THB, cash"],opts:[],note:"Wear shoes, zip-lock your phone, carry little cash, watch your drink, skip the fire rope, agree on a meeting point."},
   {d:"Fri 25 Dec",p:"Koh Phangan",h:"Recovery and Christmas",s:"Book",party:0,items:["Sleep","Quiet beach: Thong Nai Pan or Bottle Beach","Chill bar in the evening"],opts:["Jungle or pool party, if one is on","Early night"],note:""},
   {d:"Sat 26 Dec",p:"Koh Phangan",h:"Boat day",s:"Book",party:0,items:["Pick one of the options below"],opts:["Ang Thong Marine Park: kayaking and the emerald lagoon viewpoint","Koh Tao and Koh Nang Yuan snorkelling day trip","Full rest day, beach bars at night"],note:""},
-  {d:"Sun 27 Dec",p:"Koh Samui",h:"Samui sights and Chaweng nights",s:"Book",party:0,items:["Ferry Phangan to Samui (30 to 60 minutes)","Big Buddha (Wat Phra Yai) and Hin Ta Hin Yai rocks","Evening at Fisherman's Village, Bophut","Night out in Chaweng: beach clubs and the Soi Green Mango strip"],opts:["Stay the night in Chaweng","Fly to Bangkok the same evening"],note:""},
-  {d:"Mon 28 Dec",p:"Bangkok",h:"Fly to Bangkok",s:"Book",party:0,items:["Fly to Bangkok","Check in around Sukhumvit (Nana, Asok or Thonglor)","Night out: Soi 11 rooftops and clubs"],opts:["Direct Samui to Bangkok flight (quickest, pricier)","Ferry to Surat Thani, then a budget flight to Don Mueang (cheaper)"],note:""},
-  {d:"Tue 29 Dec",p:"Bangkok",h:"Temples and Chinatown",s:"Book",party:0,items:["Grand Palace and Wat Phra Kaew before 9:30 (long trousers, covered shoulders)","Wat Pho and a Thai massage at its massage school","River ferry to Wat Arun","Chinatown (Yaowarat) street food"],opts:["RCA club strip (Onyx, Route 66)","Khao San Road"],note:""},
-  {d:"Wed 30 Dec",p:"Bangkok",h:"Day trip and rooftops",s:"Book",party:0,items:["Pick a day plan below","Rooftop bar at sunset, then a club (smart casual, no flip-flops)"],opts:["Maeklong Railway Market and Damnoen Saduak Floating Market (half day)","Ayutthaya temple ruins (full day)","City day: ICONSIAM, Jodd Fairs night market, a spa"],note:""},
+  {d:"Sun 27 Dec",p:"Koh Samui",h:"Samui arrival, Ark Bar night",s:"Book",party:0,items:["Ferry Phangan to Samui (30 to 60 minutes), check in at Chaweng","Big Buddha (Wat Phra Yai) and Wat Plai Laem next door","Sunset drinks at Coco Tam's, then dinner at Fisherman's Village, Bophut","Night out: ARKbar beach party, then Soi Green Mango"],opts:[],note:"Stay in Chaweng: the clubs are walkable from there."},
+  {d:"Mon 28 Dec",p:"Koh Samui",h:"Waterfalls, rocks and Green Mango",s:"Book",party:0,items:["Slow morning on Chaweng Beach","Pick a day plan below","Late afternoon at Lamai Beach and the Hin Ta Hin Yai rocks","Night out: Green Mango Club and Sound Club, Chaweng"],opts:["Island loop by taxi or scooter: Na Muang waterfall, Lad Koh viewpoint, Silver Beach","Ang Thong Marine Park from Samui (if you skipped it on the 26th)","Beach club day at SEEN Beach Club, then a spa"],note:""},
+  {d:"Tue 29 Dec",p:"Bangkok",h:"Fly in: Wat Pho, Wat Arun, Chinatown",s:"Book",party:0,items:["Morning flight to Bangkok","Check in around Sukhumvit (Nana, Asok or Thonglor)","Afternoon: Wat Pho (Reclining Buddha) and a Thai massage at its school","River ferry to Wat Arun for sunset","Dinner in Chinatown (Yaowarat)","Night out at RCA: Onyx and Route 66"],opts:["Direct Samui to Bangkok flight (quickest, pricier)","Ferry to Surat Thani, then a budget flight to Don Mueang (cheaper)"],note:""},
+  {d:"Wed 30 Dec",p:"Bangkok",h:"Grand Palace and rooftops",s:"Book",party:0,items:["Grand Palace and Wat Phra Kaew before 9:30 (long trousers, covered shoulders)","Pick an afternoon below","Rooftop bar at sunset (smart casual, no flip-flops)","Night out: Sukhumvit clubs or Truth or Dare"],opts:["ICONSIAM and a riverside lunch","Jodd Fairs night market and a spa","Skip the palace and do Ayutthaya temple ruins (full day)"],note:""},
   {d:"Thu 31 Dec",p:"Bangkok",h:"New Year's Eve",s:"Book",party:1,items:["Slow day, last shopping, pack","Pre-book the 1 January airport ride","Plan your way home after midnight: trains will be packed"],opts:["ICONSIAM riverside fireworks (free, arrive early)","CentralWorld countdown street party (free)","Ticketed rooftop party with fireworks views","Big EDM countdown, if one runs this year","Khao San Road"],note:""},
   {d:"Fri 1 Jan",p:"Bangkok",h:"Fly home",s:"—",party:0,items:["Leave 3 hours before the international departure"],opts:[],note:""}
  ],
  book:[
   {t:"Koh Phangan stay, 23 to 27 Dec (most urgent: 3-night minimums near Haad Rin)",done:0},
   {t:"Koh Phi Phi stay, 22 Dec",done:0},
-  {t:"Bangkok hotel, 28 Dec to 1 Jan",done:0},
+  {t:"Koh Samui stay in Chaweng, 27 to 29 Dec (2 nights)",done:0},
+  {t:"Bangkok hotel, 29 Dec to 1 Jan (3 nights)",done:0},
   {t:"Phuket to Phi Phi ferry, 22 Dec",done:0},
   {t:"Phi Phi to Koh Phangan combined ticket, 23 Dec",done:0},
   {t:"Phangan to Samui ferry, 27 Dec",done:0},
-  {t:"Samui or Surat Thani to Bangkok flight, 28 Dec",done:0},
+  {t:"Samui or Surat Thani to Bangkok flight, morning of 29 Dec",done:0},
   {t:"New Year's Eve tickets, if going ticketed",done:0},
   {t:"Travel insurance and visa check",done:0}
  ],
- night:[
-  {n:"Illuzion",w:"Bangla Road, Patong",v:"Big-room EDM. EDC afterparty venue."},
-  {n:"Tiger and Hollywood",w:"Bangla Road, Patong",v:"Multi-floor clubs, EDM and house."},
-  {n:"Sugar Club",w:"Bangla Road, Patong",v:"Hip-hop."},
-  {n:"Loh Dalum bars",w:"Koh Phi Phi",v:"Fire shows, buckets, dancing on the sand."},
-  {n:"Full Moon Party",w:"Haad Rin, Koh Phangan",v:"All-night beach rave, many sound systems."},
-  {n:"Chaweng",w:"Koh Samui",v:"Beach clubs and the Green Mango strip."},
-  {n:"Soi 11",w:"Sukhumvit, Bangkok",v:"Rooftops, clubs and bars."},
-  {n:"RCA",w:"Bangkok",v:"Big clubs, mostly local crowd."},
-  {n:"Khao San Road",w:"Bangkok",v:"Backpacker street party."}
+ places:[
+  {n:"Phuket",when:"20 to 21 Dec",
+   must:["EDC final night, then the official afterparty at Illuzion","Sunset at Promthep Cape","Bangla Road after midnight, when it's at its loudest","A Muay Thai fight at Bangla Boxing Stadium"],
+   see:["Big Buddha: hilltop marble statue with island-wide views","Promthep Cape: Phuket's classic sunset point","Karon Viewpoint: three bays in one shot","Kata and Karon beaches: cleaner and calmer than Patong","Wat Chalong: Phuket's most important temple","Phuket Old Town: Thalang Road, colourful shophouses and cafes","Phang Nga Bay and James Bond Island: limestone towers by boat"],
+   clubs:[{n:"Illuzion",v:"Bangla Road. Big-room EDM, top DJs, open till about 4 AM. EDC afterparty venue."},{n:"Tiger complex",v:"Bangla Road. Huge multi-floor club and bar complex."},{n:"Hollywood",v:"Beach end of Bangla Road. EDM and house."},{n:"White Room",v:"Bangla Road. Long-running club, sleek and modern."},{n:"Sugar Club",v:"Bangla Road, 3rd floor of Seduction. Hip-hop."},{n:"Café del Mar",v:"Kamala. Sunset beach club with DJs."},{n:"Nomad Beach Club",v:"Beach club for a daytime or sunset session."}]},
+  {n:"Koh Phi Phi",when:"22 Dec",
+   must:["Fire show and beach dancefloor at Slinky","Pileh Lagoon swim on the boat tour","Phi Phi Viewpoint at sunrise or sunset","Staying overnight, after the day-trippers leave"],
+   see:["Maya Bay: the famous cove (viewing only, no swimming)","Pileh Lagoon: emerald water ringed by cliffs","Viking Cave and Monkey Beach, on the same boat loop","Phi Phi Viewpoint: 20 to 30 minute climb, best view of the twin bays","Long Beach: quieter sand and snorkelling"],
+   clubs:[{n:"Slinky Beach Bar",v:"Loh Dalum. The island's best-known fire show and beach dancefloor."},{n:"Apache Beach Club",v:"Loh Dalum. Rival beach dancefloor: fire shows, buckets, loud music."},{n:"Ibiza Beach Club",v:"Loh Dalum. Pool parties, mostly on weekends and holidays."},{n:"Carlito's Bar",v:"Tonsai East. Beachfront bar, busy from the afternoon on."},{n:"Stockholm Syndrome",v:"Tonsai Village. Festive bar that runs late."},{n:"Reggae Bar",v:"Tonsai Village. Muay Thai ring where tourists fight for free buckets."}]},
+  {n:"Koh Phangan",when:"23 to 26 Dec",
+   must:["Full Moon Party on 24 Dec, and sunrise on Haad Rin beach after it","Ang Thong lagoon viewpoint","At least one jungle party: check the flyers for that week"],
+   see:["Haad Rin: Sunrise Beach (party) and Sunset Beach (calm)","Thong Nai Pan: one of the island's prettiest bays","Bottle Beach: remote, by longtail boat","Than Sadet waterfall","Koh Ma: sandbar walk and snorkelling off Mae Haad","Sri Thanu and Zen Beach for sunset","Ang Thong Marine Park and Koh Tao, by day trip"],
+   clubs:[{n:"Full Moon Party",v:"Haad Rin Nok, 24 Dec (31 Dec too). About 200 THB entry. Beach rave until sunrise."},{n:"Half Moon Festival",v:"Jungle venue near Baan Tai. Ticketed, several stages, psytrance and techno. Check December dates."},{n:"Jungle Experience",v:"Outdoor jungle party: techno and house."},{n:"Oxa Beach",v:"Weekly techno parties, small capacity."},{n:"Eden Garden",v:"Haad Rin. Trippy garden party with good vibes."},{n:"Haad Rin bars",v:"Drop-In, Cactus, and Mellow Mountain on the rocks above the beach."}]},
+  {n:"Koh Samui",when:"27 to 28 Dec",
+   must:["ARKbar beach party on Chaweng Beach","Sunset at Coco Tam's in Bophut","Late night on Soi Green Mango","Na Muang waterfall"],
+   see:["Big Buddha (Wat Phra Yai): 12 m golden Buddha on a causeway","Wat Plai Laem: colourful 18-armed Guanyin on a lake","Hin Ta Hin Yai: famously shaped rocks near Lamai","Na Muang waterfalls 1 and 2","Lad Koh viewpoint, between Chaweng and Lamai","Fisherman's Village, Bophut: old wooden shophouses, seafood, boutiques","Silver Beach (Crystal Bay): small, clear-water cove"],
+   clubs:[{n:"ARKbar Beach Club",v:"Chaweng Beach. Samui's best-known beach party, with fire shows."},{n:"Green Mango Club",v:"Soi Green Mango. Big open-air club, late nights."},{n:"Sound Club",v:"Chaweng. Late-night dance club."},{n:"Reggae Pub",v:"Soi Reggae, Chaweng. Live music and long nights."},{n:"SEEN Beach Club",v:"Chaweng. Retro-styled beach club."},{n:"Coco Tam's",v:"Bophut. Beanbags on the sand, fire shows, sunset drinks."}]},
+  {n:"Bangkok",when:"29 Dec to 1 Jan",
+   must:["Grand Palace early, before the crowds","Wat Arun at sunset from the river","Chinatown (Yaowarat) street food at night","A rooftop bar for the skyline","New Year's Eve fireworks along the river at ICONSIAM","One big night at RCA"],
+   see:["Grand Palace and Wat Phra Kaew (Emerald Buddha)","Wat Pho: Reclining Buddha and the massage school","Wat Arun: Temple of Dawn, across the river","Chinatown (Yaowarat): street food after dark","ICONSIAM: riverside mega-mall and food hall","Jodd Fairs: night market with food and bars","Ayutthaya: ancient capital's ruins, a full-day trip"],
+   clubs:[{n:"Onyx",v:"RCA. EDM, world-class sound and big-name DJs."},{n:"Route 66",v:"RCA. Several rooms with different music. Mostly local crowd."},{n:"Sing Sing Theater",v:"Sukhumvit. Theatrical club with shows."},{n:"Truth or Dare",v:"Langsuan. Time Out Bangkok's Club of the Year 2026."},{n:"VOID Club",v:"Bang Kapi. On the Thaiger's list of Thailand's 10 best clubs in 2026."},{n:"Rooftops",v:"Sky Bar (Lebua), Octave (Marriott Sukhumvit), Tichuca."},{n:"Khao San Road",v:"Backpacker street party. Pure chaos."}]}
  ],
  tips:[
   "Grab and Bolt work everywhere. Agree tuk-tuk and longtail fares before you get in.",
@@ -222,14 +245,16 @@ const ORIGINAL = {
  ]
 };
 
-const KEY="thai-trip-v1";
+const KEY="thai-trip-v2",OLD="thai-trip-v1";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
 function fresh(){const s=clone(ORIGINAL);s.days.forEach(d=>{d.done=d.items.map(()=>0);d.pick=-1;d.open=0});return s}
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.days))S=fresh();
-let editing=false,hist=[];
+if(!Array.isArray(S.places))S.places=clone(ORIGINAL.places);
+let hasOld=false;try{hasOld=!!localStorage.getItem(OLD)}catch(e){}
+let editing=false,hist=[],pl=0;
 const openSet=new Set();
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -274,7 +299,15 @@ function render(){
   $("#bookStat").textContent=`${nb} of ${S.book.length} booked`;
   $("#bookBar").style.width=(S.book.length?nb/S.book.length*100:0)+"%";
   $("#bookList").innerHTML=S.book.map((b,j)=>`<li class="it${b.done?" done":""}"><input type="checkbox" aria-label="Booked" data-bk="${j}"${b.done?" checked":""}><span class="tx"${ce()} data-k="book.${j}.t">${esc(b.t)}</span><button class="x" type="button" data-del="book.${j}" aria-label="Remove">×</button></li>`).join("");
-  $("#nightList").innerHTML=S.night.map((c,j)=>`<div class="club"><b${ce()} data-k="night.${j}.n">${esc(c.n)}</b><div class="w"${ce()} data-k="night.${j}.w">${esc(c.w)}</div><div${ce()} data-k="night.${j}.v">${esc(c.v)}</div><button class="x" type="button" data-del="night.${j}" aria-label="Remove">×</button></div>`).join("");
+  if(pl>=S.places.length)pl=0;
+  $("#chips").innerHTML=S.places.map((p,i)=>`<button type="button" data-pl="${i}" aria-pressed="${i===pl}">${esc(p.n)}</button>`).join("");
+  const P=S.places[pl];
+  const li=(arr,k)=>arr.map((t,j)=>`<li class="it"><span aria-hidden="true" style="font-weight:800">•</span><span${ce()} data-k="places.${pl}.${k}.${j}">${esc(t)}</span><button class="x" type="button" data-del="places.${pl}.${k}.${j}" aria-label="Remove">×</button></li>`).join("");
+  $("#place").innerHTML=P?`<div class="ph"><h3${ce()} data-k="places.${pl}.n">${esc(P.n)}</h3><span${ce()} data-k="places.${pl}.when">${esc(P.when||"")}</span><a href="${maps(P.n)}" target="_blank" rel="noopener">Map</a></div>
+  <div class="must"><h4>Don't miss</h4><ul class="items">${li(P.must,"must")}</ul><button class="add" type="button" data-add="must.${pl}">+ Add</button></div>
+  <div class="pcols"><div class="pbox"><h4>Places to see</h4><ul class="items">${li(P.see,"see")}</ul><button class="add" type="button" data-add="see.${pl}">+ Add a place</button></div>
+  <div class="pbox"><h4>Clubs and bars</h4><div class="clubs">${P.clubs.map((c,j)=>`<div class="club"><b${ce()} data-k="places.${pl}.clubs.${j}.n">${esc(c.n)}</b><div${ce()} data-k="places.${pl}.clubs.${j}.v">${esc(c.v)}</div><button class="x" type="button" data-del="places.${pl}.clubs.${j}" aria-label="Remove">×</button></div>`).join("")}</div><button class="add" type="button" data-add="clubs.${pl}">+ Add a club</button></div></div>`:"";
+  $("#oldBtn").hidden=!hasOld;
   $("#tipList").innerHTML=S.tips.map((t,j)=>`<li class="it"><span aria-hidden="true" style="color:var(--sun);font-weight:800">•</span><span${ce()} data-k="tips.${j}">${esc(t)}</span><button class="x" type="button" data-del="tips.${j}" aria-label="Remove">×</button></li>`).join("");
   filter();
 }
@@ -292,8 +325,9 @@ function countdown(){
 function say(t){$("#msg").textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$("#msg").textContent="",4000)}
 
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-tog],[data-done],[data-bk],[data-pick],[data-del],[data-add],[data-party],[data-stay],[data-open]");
+  const t=e.target.closest("[data-tog],[data-done],[data-bk],[data-pick],[data-del],[data-add],[data-party],[data-stay],[data-open],[data-pl]");
   if(!t)return;
+  if(t.dataset.pl!==undefined){pl=+t.dataset.pl;render();return}
   if(t.dataset.open!==undefined){const i=+t.dataset.open;openSet.add(i);render();return}
   if(t.dataset.tog!==undefined){if(e.target.closest("[contenteditable=true],.stay"))return;const i=+t.dataset.tog;openSet.has(i)?openSet.delete(i):openSet.add(i);t.closest(".day").classList.toggle("open");t.setAttribute("aria-expanded",openSet.has(i));return}
   if(t.dataset.done){const[i,j]=t.dataset.done.split(".").map(Number);change(()=>S.days[i].done[j]=t.checked?1:0);return}
@@ -305,7 +339,11 @@ document.addEventListener("click",e=>{
     change(()=>{arr.splice(idx,1);if(p[0]==="days"&&p[2]==="items")S.days[+p[1]].done.splice(idx,1);if(p[0]==="days"&&p[2]==="opts"){const d=S.days[+p[1]];if(d.pick===idx)d.pick=-1;else if(d.pick>idx)d.pick--}
       if(p.length===1&&p[0]==="days"){const s=new Set();openSet.forEach(v=>{if(v<idx)s.add(v);else if(v>idx)s.add(v-1)});openSet.clear();s.forEach(v=>openSet.add(v))}});return}
   if(t.dataset.add){const a=t.dataset.add;
-    change(()=>{if(a==="book")S.book.push({t:"New booking",done:0});else if(a==="night")S.night.push({n:"New spot",w:"Where",v:"What it's like"});else if(a==="tips")S.tips.push("New tip");
+    change(()=>{const[k0,i0]=a.split(".");
+      if(a==="book")S.book.push({t:"New booking",done:0});else if(a==="tips")S.tips.push("New tip");
+      else if(k0==="clubs")S.places[+i0].clubs.push({n:"New club",v:"What it's like"});
+      else if(k0==="see")S.places[+i0].see.push("New place");
+      else if(k0==="must")S.places[+i0].must.push("New must-do");
       else{const[k,i]=a.split(".");const d=S.days[+i];if(k==="items"){d.items.push("New plan item");d.done.push(0)}else d.opts.push("New option");openSet.add(+i)}});return}
 });
 document.addEventListener("keydown",e=>{const t=e.target.closest("[data-tog]");if(t&&(e.key==="Enter"||e.key===" ")&&!e.target.closest("[contenteditable=true]")){e.preventDefault();t.click()}});
@@ -320,10 +358,11 @@ $("#undo").onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());save();r
 $("#q").oninput=()=>{if(!$("#q").value)document.querySelectorAll(".day").forEach((el,i)=>el.classList.toggle("open",openSet.has(i)));filter()};
 $("#copy").onclick=async()=>{const code="THAITRIP1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
   try{await navigator.clipboard.writeText(code);say("Plan code copied. Paste it into a message to your friend.")}catch(e){$("#paste").value=code;$("#paste").select();say("Couldn't copy automatically. The code is in the box: select it and copy.")}};
-$("#load").onclick=()=>{let v=$("#paste").value.trim();try{if(v.startsWith("THAITRIP1:"))v=decodeURIComponent(escape(atob(v.slice(10))));const n=JSON.parse(v);if(!Array.isArray(n.days))throw 0;n.days.forEach(d=>{d.done=d.done||d.items.map(()=>0);if(d.pick==null)d.pick=-1});snap();S=n;save();$("#paste").value="";render();say("Plan loaded.");location.hash="days"}catch(e){say("That code didn't work. Check you copied all of it.")}};
+$("#load").onclick=()=>{let v=$("#paste").value.trim();try{if(v.startsWith("THAITRIP1:"))v=decodeURIComponent(escape(atob(v.slice(10))));const n=JSON.parse(v);if(!Array.isArray(n.days))throw 0;if(!Array.isArray(n.places))n.places=clone(ORIGINAL.places);if(!Array.isArray(n.book))n.book=[];if(!Array.isArray(n.tips))n.tips=[];n.days.forEach(d=>{d.done=d.done||d.items.map(()=>0);if(d.pick==null)d.pick=-1});snap();S=n;save();$("#paste").value="";render();say("Plan loaded.");location.hash="days"}catch(e){say("That code didn't work. Check you copied all of it.")}};
 let resetArm=0;
 $("#reset").onclick=()=>{if(!resetArm){resetArm=1;$("#reset").textContent="Tap again to reset";setTimeout(()=>{resetArm=0;$("#reset").textContent="Reset to original"},3000);return}resetArm=0;$("#reset").textContent="Reset to original";change(()=>{S=fresh()});say("Back to the original plan. Undo brings yours back.")};
 
+$("#oldBtn").onclick=()=>{try{const o=JSON.parse(localStorage.getItem(OLD));if(!o||!Array.isArray(o.days))throw 0;o.places=clone(S.places);change(()=>{S=o});say("Your earlier edits are back, with the new place guides added. Undo switches back.")}catch(e){say("Couldn't find your earlier edits.")}};
 render();countdown();setInterval(countdown,6e4);
 }
 </script>
