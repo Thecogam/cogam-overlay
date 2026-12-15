@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thailand trip planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf5,#10161c);--card:light-dark(#ffffff,#18222b);--ink:light-dark(#1b1410,#f4efe9);--mute:light-dark(#6e625a,#a9b3bb);--line:light-dark(#efe2d6,#26333e);--sun:#ff6a2b;--sea:light-dark(#0d5c63,#4fc3c9);--hot:#e5195f;--hero:light-dark(#ff6a2b,#1d2a33);--heroInk:light-dark(#1b1410,#f4efe9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,5vw,36px);margin-bottom:16px}
+a{color:var(--sea)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button:focus-visible,[contenteditable]:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hero);color:var(--heroInk);padding:34px 0 30px}
+header h1{font-size:clamp(34px,7vw,52px);font-weight:800;max-width:14ch}
+header .sub{margin:10px 0 22px;font-size:17px;max-width:60ch}
+.count{display:inline-block;font-weight:600;background:var(--heroInk);color:var(--hero);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.route{display:flex;gap:4px;margin-top:8px}
+.leg{border-radius:10px;padding:10px 10px 12px;background:rgba(255,255,255,.22);color:inherit;text-decoration:none;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+:root[data-theme=dark] .leg{background:rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .leg{background:rgba(255,255,255,.07)}}
+.leg b{font-family:Syne,sans-serif;font-size:clamp(14px,2.4vw,19px);line-height:1.1}
+.leg small{font-size:13px;opacity:.85}
+.leg.big{background:var(--heroInk);color:var(--hero)}
+.legend{font-size:13px;margin-top:10px;opacity:.85}
+</style>
+<header>
+  <div class="wrap">
+    <div class="count" id="count">Trip countdown</div>
+    <h1 id="title">Thailand: EDC to New Year's Eve</h1>
+    <p class="sub">Bangkok, Phuket, the islands and back to Bangkok. 19 December to 1 January, built around three big nights: EDC, the Full Moon Party and the New Year countdown.</p>
+    <div class="route scroll" id="route"></div>
+    <div class="legend">Each block is sized by nights spent there. Highlighted blocks are the big party nights. Tap one to jump to that day.</div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px;align-items:center;flex-wrap:wrap}
+.bar nav{display:flex;gap:6px;overflow-x:auto;flex:1 1 300px}
+.bar nav a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.bar nav a:hover{background:var(--line)}
+#edit[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+#q{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;font-size:16px;width:180px}
+.editnote{display:none;background:var(--hot);color:#fff;font-size:14px;padding:8px 18px;text-align:center}
+body.editing .editnote{display:block}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <nav aria-label="Sections"><a href="#days">Days</a><a href="#book">Bookings</a><a href="#night">Nightlife</a><a href="#tips">Tips</a><a href="#share">Share</a></nav>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search the plan" aria-label="Search the plan">
+      <button id="undo" type="button">Undo</button>
+      <button id="edit" type="button" aria-pressed="false">Edit</button>
+    </div>
+  </div>
+  <div class="editnote">Edit mode: tap any text to change it. Use + and × to add or remove things. Changes save in this browser.</div>
+</div>
+
+<style>
+main section{padding:40px 0 10px}
+.days{display:grid;gap:14px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.day.party{border-color:var(--hot);border-width:2px}
+.dh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
+.date{font-family:Syne,sans-serif;font-weight:800;text-align:center;line-height:1;background:var(--sun);color:#1b1410;border-radius:12px;padding:9px 10px;min-width:62px}
+.date span{display:block;font-size:12px;font-family:Inter,sans-serif;font-weight:600;margin-bottom:3px}
+.date b{font-size:24px}
+.dh h3{font-size:clamp(18px,3vw,22px)}
+.where{color:var(--mute);font-size:14px;margin-top:3px}
+.chev{font-size:22px;transition:transform .2s}
+.day.open .chev{transform:rotate(90deg)}
+.db{display:none;padding:0 16px 16px;border-top:1px solid var(--line)}
+.day.open .db{display:block}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+ul.items,ul.opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:start}
+.it input{width:22px;height:22px;margin-top:2px;accent-color:var(--sea)}
+.it.done .tx{text-decoration:line-through;color:var(--mute)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.opt.on{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 10%,transparent)}
+.opt .tag{font-size:13px;font-weight:600;color:var(--sea)}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:15px;font-weight:600}
+.note{border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;min-height:44px;color:var(--mute)}
+.x,.add{display:none;min-height:32px;padding:0 10px;font-size:14px}
+body.editing .x,body.editing .add{display:inline-block}
+.x{border-color:transparent;color:var(--hot)}
+.add{margin-top:8px}
+[contenteditable=true]{outline:1.5px dashed color-mix(in srgb,var(--hot) 50%,transparent);border-radius:6px;padding:0 3px}
+.hidden{display:none}
+.stay{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--line);white-space:nowrap}
+.stay.need{background:var(--hot);color:#fff}
+</style>
+<main class="wrap">
+<section id="days">
+  <h2>Day by day</h2>
+  <p style="color:var(--mute);margin-top:-6px">Tap a day to open it. Tick things off as you go and pick an option where there's a choice.</p>
+  <div class="days" id="dayList"></div>
+  <button class="add" type="button" id="addDay">+ Add a day</button>
+</section>
+
+<style>
+.prog{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--sea);width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+</style>
+<section id="book">
+  <h2>Book these now</h2>
+  <p id="bookStat" style="margin:0;font-weight:600"></p>
+  <div class="prog"><i id="bookBar"></i></div>
+  <div class="box"><ul class="items" id="bookList"></ul><button class="add" type="button" data-add="book">+ Add a booking</button></div>
+</section>
+
+<style>
+.clubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.club{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+.club b{font-family:Syne,sans-serif;font-size:19px;display:block}
+.club .w{color:var(--sea);font-weight:600;font-size:14px;margin:2px 0 6px}
+.club .x{position:absolute;top:6px;right:6px}
+</style>
+<section id="night">
+  <h2>Nightlife cheat sheet</h2>
+  <div class="clubs" id="nightList"></div>
+  <button class="add" type="button" data-add="night">+ Add a spot</button>
+</section>
+
+<section id="tips">
+  <h2>Practical tips</h2>
+  <div class="box"><ul class="items" id="tipList"></ul><button class="add" type="button" data-add="tips">+ Add a tip</button></div>
+</section>
+
+<style>
+#share .box p{margin-top:0}
+textarea{width:100%;min-height:120px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#msg{font-weight:600;color:var(--sea);min-height:24px;margin-top:8px}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+</style>
+<section id="share">
+  <h2>Share your version</h2>
+  <div class="grid2">
+    <div class="box">
+      <p><b>Send your plan to a friend.</b> Copy the plan code and send it on WhatsApp. They open this page, paste it into the box on the right and get your exact version, ticks and choices included.</p>
+      <div class="row"><button type="button" id="copy">Copy plan code</button><button type="button" id="reset">Reset to original</button></div>
+    </div>
+    <div class="box">
+      <p><b>Load a plan code.</b> Paste a code someone sent you. It replaces the plan in this browser.</p>
+      <textarea id="paste" aria-label="Paste a plan code"></textarea>
+      <div class="row"><button type="button" id="load">Load plan</button></div>
+    </div>
+  </div>
+  <div id="msg" role="status"></div>
+</section>
+</main>
+<footer class="wrap">Event dates as listed in December 2026: EDC Thailand 18–20 Dec at Rhythm Park, Phuket; Full Moon Parties 24 and 31 Dec at Haad Rin. Check them again before you go.</footer>
+
+<script>
+{
+const ORIGINAL = {
+ start:"2026-12-19T22:00:00+07:00",
+ days:[
+  {d:"Sat 19 Dec",p:"Bangkok airport",h:"Airport layover",s:"No hotel",party:0,items:["Land around 22:00 to 22:30","Check which airport the 06:00 Phuket flight uses (BKK or DMK)","Get a SIM or eSIM and baht from an ATM","Lounge or transit hotel for a shower and a few hours' sleep","Be at domestic check-in by 04:30"],opts:[],note:""},
+  {d:"Sun 20 Dec",p:"Phuket",h:"EDC Thailand, final day",s:"Booked",party:1,items:["06:00 flight, land around 07:30","Hotel, early check-in, sleep until about 13:00","Eat a proper meal before heading out","EDC at Rhythm Park, Laguna Phuket: 3 PM to midnight","Official afterparty at Illuzion, Bangla Road, Patong"],opts:["Pre-book a Grab or Bolt for the ride back","Festival shuttle, if one runs"],note:"Carry ID and a power bank."},
+  {d:"Mon 21 Dec",p:"Phuket",h:"Beaches, Big Buddha, sunset",s:"Booked",party:0,items:["Sleep in, late brunch","Beach time at Kata or Karon","Big Buddha in the afternoon (cover shoulders and knees)","Sunset at Promthep Cape","Night out on Bangla Road"],opts:["Swap the day for a Phang Nga Bay and James Bond Island boat tour","Beach club sunset session instead of Bangla Road"],note:""},
+  {d:"Tue 22 Dec",p:"Koh Phi Phi",h:"Maya Bay and beach fire shows",s:"Book",party:0,items:["Check out, morning ferry from Rassada Pier (about 2 hours)","Afternoon boat tour: Maya Bay, Pileh Lagoon, Viking Cave, Monkey Beach","Night at the Loh Dalum beach bars: fire shows and buckets"],opts:["Sunset longtail tour (fewer crowds)","Speedboat tour (faster, more stops)"],note:"Maya Bay is viewing only, no swimming."},
+  {d:"Wed 23 Dec",p:"Koh Phangan",h:"Travel to Koh Phangan",s:"Book",party:0,items:["Early combined ticket: ferry to Krabi, bus to Donsak, ferry to Koh Phangan (8 to 10 hours)","Check in near Haad Rin","Easy dinner, early night"],opts:[],note:""},
+  {d:"Thu 24 Dec",p:"Koh Phangan",h:"Full Moon Party, Christmas Eve",s:"Book",party:1,items:["Beach and rest during the day","Buy neon clothes and body paint in Haad Rin","Full Moon Party on Haad Rin Nok (Sunrise Beach), about 9 PM to sunrise","Entry around 200 THB, cash"],opts:[],note:"Wear shoes, zip-lock your phone, carry little cash, watch your drink, skip the fire rope, agree on a meeting point."},
+  {d:"Fri 25 Dec",p:"Koh Phangan",h:"Recovery and Christmas",s:"Book",party:0,items:["Sleep","Quiet beach: Thong Nai Pan or Bottle Beach","Chill bar in the evening"],opts:["Jungle or pool party, if one is on","Early night"],note:""},
+  {d:"Sat 26 Dec",p:"Koh Phangan",h:"Boat day",s:"Book",party:0,items:["Pick one of the options below"],opts:["Ang Thong Marine Park: kayaking and the emerald lagoon viewpoint","Koh Tao and Koh Nang Yuan snorkelling day trip","Full rest day, beach bars at night"],note:""},
+  {d:"Sun 27 Dec",p:"Koh Samui",h:"Samui sights and Chaweng nights",s:"Book",party:0,items:["Ferry Phangan to Samui (30 to 60 minutes)","Big Buddha (Wat Phra Yai) and Hin Ta Hin Yai rocks","Evening at Fisherman's Village, Bophut","Night out in Chaweng: beach clubs and the Soi Green Mango strip"],opts:["Stay the night in Chaweng","Fly to Bangkok the same evening"],note:""},
+  {d:"Mon 28 Dec",p:"Bangkok",h:"Fly to Bangkok",s:"Book",party:0,items:["Fly to Bangkok","Check in around Sukhumvit (Nana, Asok or Thonglor)","Night out: Soi 11 rooftops and clubs"],opts:["Direct Samui to Bangkok flight (quickest, pricier)","Ferry to Surat Thani, then a budget flight to Don Mueang (cheaper)"],note:""},
+  {d:"Tue 29 Dec",p:"Bangkok",h:"Temples and Chinatown",s:"Book",party:0,items:["Grand Palace and Wat Phra Kaew before 9:30 (long trousers, covered shoulders)","Wat Pho and a Thai massage at its massage school","River ferry to Wat Arun","Chinatown (Yaowarat) street food"],opts:["RCA club strip (Onyx, Route 66)","Khao San Road"],note:""},
+  {d:"Wed 30 Dec",p:"Bangkok",h:"Day trip and rooftops",s:"Book",party:0,items:["Pick a day plan below","Rooftop bar at sunset, then a club (smart casual, no flip-flops)"],opts:["Maeklong Railway Market and Damnoen Saduak Floating Market (half day)","Ayutthaya temple ruins (full day)","City day: ICONSIAM, Jodd Fairs night market, a spa"],note:""},
+  {d:"Thu 31 Dec",p:"Bangkok",h:"New Year's Eve",s:"Book",party:1,items:["Slow day, last shopping, pack","Pre-book the 1 January airport ride","Plan your way home after midnight: trains will be packed"],opts:["ICONSIAM riverside fireworks (free, arrive early)","CentralWorld countdown street party (free)","Ticketed rooftop party with fireworks views","Big EDM countdown, if one runs this year","Khao San Road"],note:""},
+  {d:"Fri 1 Jan",p:"Bangkok",h:"Fly home",s:"—",party:0,items:["Leave 3 hours before the international departure"],opts:[],note:""}
+ ],
+ book:[
+  {t:"Koh Phangan stay, 23 to 27 Dec (most urgent: 3-night minimums near Haad Rin)",done:0},
+  {t:"Koh Phi Phi stay, 22 Dec",done:0},
+  {t:"Bangkok hotel, 28 Dec to 1 Jan",done:0},
+  {t:"Phuket to Phi Phi ferry, 22 Dec",done:0},
+  {t:"Phi Phi to Koh Phangan combined ticket, 23 Dec",done:0},
+  {t:"Phangan to Samui ferry, 27 Dec",done:0},
+  {t:"Samui or Surat Thani to Bangkok flight, 28 Dec",done:0},
+  {t:"New Year's Eve tickets, if going ticketed",done:0},
+  {t:"Travel insurance and visa check",done:0}
+ ],
+ night:[
+  {n:"Illuzion",w:"Bangla Road, Patong",v:"Big-room EDM. EDC afterparty venue."},
+  {n:"Tiger and Hollywood",w:"Bangla Road, Patong",v:"Multi-floor clubs, EDM and house."},
+  {n:"Sugar Club",w:"Bangla Road, Patong",v:"Hip-hop."},
+  {n:"Loh Dalum bars",w:"Koh Phi Phi",v:"Fire shows, buckets, dancing on the sand."},
+  {n:"Full Moon Party",w:"Haad Rin, Koh Phangan",v:"All-night beach rave, many sound systems."},
+  {n:"Chaweng",w:"Koh Samui",v:"Beach clubs and the Green Mango strip."},
+  {n:"Soi 11",w:"Sukhumvit, Bangkok",v:"Rooftops, clubs and bars."},
+  {n:"RCA",w:"Bangkok",v:"Big clubs, mostly local crowd."},
+  {n:"Khao San Road",w:"Bangkok",v:"Backpacker street party."}
+ ],
+ tips:[
+  "Grab and Bolt work everywhere. Agree tuk-tuk and longtail fares before you get in.",
+  "Carry cash for islands, markets and Full Moon entry. ATMs charge a flat fee, so withdraw larger amounts less often.",
+  "Clubs can ask for ID. Keep a photo of your passport and the original somewhere safe.",
+  "Alcohol sales stop at set hours and on some Buddhist holidays.",
+  "Temples: cover shoulders and knees, take shoes off.",
+  "Only ride a scooter with a valid licence and insurance that covers it.",
+  "Pack sunscreen, rehydration salts and a small first-aid kit.",
+  "Take motion-sickness tablets for the ferries if you need them."
+ ]
+};
+
+const KEY="thai-trip-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+function fresh(){const s=clone(ORIGINAL);s.days.forEach(d=>{d.done=d.items.map(()=>0);d.pick=-1;d.open=0});return s}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.days))S=fresh();
+let editing=false,hist=[];
+const openSet=new Set();
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function snap(){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift()}
+function change(fn){snap();fn();save();render()}
+
+const ce=()=>editing?' contenteditable="true" spellcheck="true"':'';
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+", Thailand");
+const pics=q=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q+" Thailand");
+
+function route(){
+  const legs=[];S.days.forEach((d,i)=>{const l=legs[legs.length-1];if(l&&l.p===d.p){l.n++;l.party=l.party||d.party}else legs.push({p:d.p,n:1,i,d:d.d,party:d.party})});
+  $("#route").innerHTML=legs.map(l=>`<a class="leg${l.party?" big":""}" href="#day${l.i}" data-open="${l.i}" style="flex:${l.n} 0 ${Math.max(78,l.n*44)}px"><small>${esc(l.d)}</small><b>${esc(l.p)}</b><small>${l.n} ${l.n>1?"days":"day"}</small></a>`).join("");
+}
+
+function dayHTML(d,i){
+  const open=openSet.has(i);
+  const [wd,dn,mo]=d.d.split(" ");
+  return `<article class="day${d.party?" party":""}${open?" open":""}" id="day${i}" data-i="${i}">
+  <div class="dh" data-tog="${i}" role="button" tabindex="0" aria-expanded="${open}">
+    <div class="date"><span>${esc(wd||"")} ${esc(mo||"")}</span><b>${esc(dn||"")}</b></div>
+    <div><h3${ce()} data-k="days.${i}.h">${esc(d.h)}</h3><div class="where"><span${ce()} data-k="days.${i}.p">${esc(d.p)}</span> · <span${ce()} data-k="days.${i}.d">${esc(d.d)}</span></div></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="stay${d.s==="Book"?" need":""}" title="Accommodation">${esc(d.s)}</span><span class="chev" aria-hidden="true">›</span></div>
+  </div>
+  <div class="db">
+    <div class="lbl">Plan</div>
+    <ul class="items">${d.items.map((t,j)=>`<li class="it${d.done[j]?" done":""}"><input type="checkbox" aria-label="Done" data-done="${i}.${j}"${d.done[j]?" checked":""}><span class="tx"${ce()} data-k="days.${i}.items.${j}">${esc(t)}</span><button class="x" type="button" data-del="days.${i}.items.${j}" aria-label="Remove">×</button></li>`).join("")}</ul>
+    <button class="add" type="button" data-add="items.${i}">+ Add to plan</button>
+    ${d.opts.length||editing?`<div class="lbl">Options (tap to choose)</div><ul class="opts">${d.opts.map((t,j)=>`<li class="opt${d.pick===j?" on":""}" data-pick="${i}.${j}"><span${ce()} data-k="days.${i}.opts.${j}">${esc(t)}</span><span>${d.pick===j?'<span class="tag">Chosen</span>':""}<button class="x" type="button" data-del="days.${i}.opts.${j}" aria-label="Remove">×</button></span></li>`).join("")}</ul><button class="add" type="button" data-add="opts.${i}">+ Add an option</button>`:""}
+    ${d.note||editing?`<div class="lbl">Notes</div><div class="note"${ce()} data-k="days.${i}.note">${esc(d.note||"")}</div>`:""}
+    <div class="links"><a href="${maps(d.p)}" target="_blank" rel="noopener">Map</a><a href="${pics(d.h.includes("Fly")||d.h.includes("Travel")?d.p:d.h+" "+d.p)}" target="_blank" rel="noopener">Photos</a>${editing?`<button class="x" type="button" data-party="${i}">${d.party?"Unmark big night":"Mark as big night"}</button><button class="x" type="button" data-stay="${i}">Stay: ${esc(d.s)} (tap to change)</button><button class="x" type="button" data-del="days.${i}">Delete day</button>`:""}</div>
+  </div></article>`;
+}
+
+function render(){
+  document.body.classList.toggle("editing",editing);
+  $("#edit").setAttribute("aria-pressed",editing);$("#edit").textContent=editing?"Done editing":"Edit";
+  $("#undo").disabled=!hist.length;
+  route();
+  $("#dayList").innerHTML=S.days.map(dayHTML).join("");
+  const nb=S.book.filter(b=>b.done).length;
+  $("#bookStat").textContent=`${nb} of ${S.book.length} booked`;
+  $("#bookBar").style.width=(S.book.length?nb/S.book.length*100:0)+"%";
+  $("#bookList").innerHTML=S.book.map((b,j)=>`<li class="it${b.done?" done":""}"><input type="checkbox" aria-label="Booked" data-bk="${j}"${b.done?" checked":""}><span class="tx"${ce()} data-k="book.${j}.t">${esc(b.t)}</span><button class="x" type="button" data-del="book.${j}" aria-label="Remove">×</button></li>`).join("");
+  $("#nightList").innerHTML=S.night.map((c,j)=>`<div class="club"><b${ce()} data-k="night.${j}.n">${esc(c.n)}</b><div class="w"${ce()} data-k="night.${j}.w">${esc(c.w)}</div><div${ce()} data-k="night.${j}.v">${esc(c.v)}</div><button class="x" type="button" data-del="night.${j}" aria-label="Remove">×</button></div>`).join("");
+  $("#tipList").innerHTML=S.tips.map((t,j)=>`<li class="it"><span aria-hidden="true" style="color:var(--sun);font-weight:800">•</span><span${ce()} data-k="tips.${j}">${esc(t)}</span><button class="x" type="button" data-del="tips.${j}" aria-label="Remove">×</button></li>`).join("");
+  filter();
+}
+
+function path(k){const p=k.split(".");const last=p.pop();let o=S;for(const x of p)o=o[x];return[o,last]}
+function filter(){
+  const q=$("#q").value.trim().toLowerCase();
+  document.querySelectorAll(".day").forEach(el=>{const hit=!q||el.textContent.toLowerCase().includes(q);el.classList.toggle("hidden",!hit);if(q&&hit)el.classList.add("open")});
+}
+function countdown(){
+  const ms=new Date(S.start||ORIGINAL.start)-new Date();
+  const d=Math.ceil(ms/864e5);
+  $("#count").textContent=ms>0?`${d} ${d===1?"day":"days"} to go`:"Trip mode: have fun";
+}
+function say(t){$("#msg").textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$("#msg").textContent="",4000)}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tog],[data-done],[data-bk],[data-pick],[data-del],[data-add],[data-party],[data-stay],[data-open]");
+  if(!t)return;
+  if(t.dataset.open!==undefined){const i=+t.dataset.open;openSet.add(i);render();return}
+  if(t.dataset.tog!==undefined){if(e.target.closest("[contenteditable=true],.stay"))return;const i=+t.dataset.tog;openSet.has(i)?openSet.delete(i):openSet.add(i);t.closest(".day").classList.toggle("open");t.setAttribute("aria-expanded",openSet.has(i));return}
+  if(t.dataset.done){const[i,j]=t.dataset.done.split(".").map(Number);change(()=>S.days[i].done[j]=t.checked?1:0);return}
+  if(t.dataset.bk){change(()=>S.book[+t.dataset.bk].done=t.checked?1:0);return}
+  if(t.dataset.pick){if(e.target.closest("[contenteditable=true],.x"))return;const[i,j]=t.dataset.pick.split(".").map(Number);change(()=>S.days[i].pick=S.days[i].pick===j?-1:j);return}
+  if(t.dataset.party){change(()=>S.days[+t.dataset.party].party=S.days[+t.dataset.party].party?0:1);return}
+  if(t.dataset.stay){const d=S.days[+t.dataset.stay],c=["Book","Booked","No hotel","—"];change(()=>d.s=c[(c.indexOf(d.s)+1)%c.length]);return}
+  if(t.dataset.del){const k=t.dataset.del,p=k.split("."),idx=+p.pop();let arr=S;for(const x of p)arr=arr[x];
+    change(()=>{arr.splice(idx,1);if(p[0]==="days"&&p[2]==="items")S.days[+p[1]].done.splice(idx,1);if(p[0]==="days"&&p[2]==="opts"){const d=S.days[+p[1]];if(d.pick===idx)d.pick=-1;else if(d.pick>idx)d.pick--}
+      if(p.length===1&&p[0]==="days"){const s=new Set();openSet.forEach(v=>{if(v<idx)s.add(v);else if(v>idx)s.add(v-1)});openSet.clear();s.forEach(v=>openSet.add(v))}});return}
+  if(t.dataset.add){const a=t.dataset.add;
+    change(()=>{if(a==="book")S.book.push({t:"New booking",done:0});else if(a==="night")S.night.push({n:"New spot",w:"Where",v:"What it's like"});else if(a==="tips")S.tips.push("New tip");
+      else{const[k,i]=a.split(".");const d=S.days[+i];if(k==="items"){d.items.push("New plan item");d.done.push(0)}else d.opts.push("New option");openSet.add(+i)}});return}
+});
+document.addEventListener("keydown",e=>{const t=e.target.closest("[data-tog]");if(t&&(e.key==="Enter"||e.key===" ")&&!e.target.closest("[contenteditable=true]")){e.preventDefault();t.click()}});
+let typing=null;
+document.addEventListener("focusin",e=>{if(e.target.dataset&&e.target.dataset.k)typing=JSON.stringify(S)});
+document.addEventListener("focusout",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const[o,l]=path(k);const v=e.target.textContent.trim();if(o[l]!==v){hist.push(typing||JSON.stringify(S));o[l]=v;save();route();$("#undo").disabled=false}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.isContentEditable&&!e.target.classList.contains("note")){e.preventDefault();e.target.blur()}});
+
+$("#addDay").onclick=()=>change(()=>{S.days.push({d:"New day",p:"Where",h:"What's happening",s:"Book",party:0,items:["New plan item"],done:[0],opts:[],pick:-1,note:""});openSet.add(S.days.length-1)});
+$("#edit").onclick=()=>{if(document.activeElement)document.activeElement.blur();editing=!editing;render()};
+$("#undo").onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());save();render();say("Undone.")};
+$("#q").oninput=()=>{if(!$("#q").value)document.querySelectorAll(".day").forEach((el,i)=>el.classList.toggle("open",openSet.has(i)));filter()};
+$("#copy").onclick=async()=>{const code="THAITRIP1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  try{await navigator.clipboard.writeText(code);say("Plan code copied. Paste it into a message to your friend.")}catch(e){$("#paste").value=code;$("#paste").select();say("Couldn't copy automatically. The code is in the box: select it and copy.")}};
+$("#load").onclick=()=>{let v=$("#paste").value.trim();try{if(v.startsWith("THAITRIP1:"))v=decodeURIComponent(escape(atob(v.slice(10))));const n=JSON.parse(v);if(!Array.isArray(n.days))throw 0;n.days.forEach(d=>{d.done=d.done||d.items.map(()=>0);if(d.pick==null)d.pick=-1});snap();S=n;save();$("#paste").value="";render();say("Plan loaded.");location.hash="days"}catch(e){say("That code didn't work. Check you copied all of it.")}};
+let resetArm=0;
+$("#reset").onclick=()=>{if(!resetArm){resetArm=1;$("#reset").textContent="Tap again to reset";setTimeout(()=>{resetArm=0;$("#reset").textContent="Reset to original"},3000);return}resetArm=0;$("#reset").textContent="Reset to original";change(()=>{S=fresh()});say("Back to the original plan. Undo brings yours back.")};
+
+render();countdown();setInterval(countdown,6e4);
+}
+</script>
+</body>
+</html>
